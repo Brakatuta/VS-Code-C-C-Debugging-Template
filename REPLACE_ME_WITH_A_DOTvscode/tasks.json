@@ -1,0 +1,25 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Project (Debug)",
+            "type": "shell",
+            "command": "g++.exe",
+            "args": [
+                "-g",
+                "${workspaceFolder}/*.cpp",
+                "-o", "${workspaceFolder}/bin/Debug/main_debug.exe",
+                "-I", "C:/MinGW/include",
+                "-L", "C:/MinGW/lib",
+                "-static"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": { "PATH": "C:\\MinGW\\bin;${env:PATH}" },
+                "shell": { "executable": "cmd.exe", "args": ["/d", "/c"] }
+            },
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": ["$gcc"]
+        }
+    ]
+}
